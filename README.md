@@ -2,7 +2,7 @@
 
 A high-performance, enterprise-grade **Retrieval-Augmented Generation (RAG)** architecture built on **Amazon ECS Fargate**, **Amazon SageMaker** (custom/open-source LLMs & embeddings), and **Amazon Aurora PostgreSQL with `pgvector`** for hybrid SQL + vector similarity search.
 
-![Architecture Diagram](assets/architecture-diagram.jpg)
+![Architecture Diagram](assets/architecture-diagram.png)
 
 ---
 
