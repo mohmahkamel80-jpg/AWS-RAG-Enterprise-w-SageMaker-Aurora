@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor Client as User / Enterprise Frontend
+    participant ALB as Application Load Balancer (ALB)
+    participant ECS as RAG API (ECS Fargate)
+    participant Emb as SageMaker Embedding Endpoint
+    participant Aurora as Aurora PostgreSQL (pgvector)
+    participant LLM as SageMaker LLM Endpoint
+    participant Redis as ElastiCache Redis
+
+    Client->>ALB: Send natural language query (HTTPS:443)
+    ALB->>ECS: Route request
+    ECS->>Emb: Vectorize user query
+    Emb-->>ECS: Return query vector embedding
+    ECS->>Aurora: Hybrid SQL + cosine distance (<=>) query
+    Aurora-->>ECS: Top-K matching chunks + metadata
+    ECS->>ECS: Construct augmented prompt with context
+    ECS->>LLM: Send prompt for text generation (streaming)
+    LLM-->>ECS: Generated response
+    ECS->>Redis: Save session & cache prompt/response
+    ECS-->>Client: Return validated response
